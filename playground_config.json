@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "targetKills",
+      "type": "number",
+      "label": "TDM Target Kills",
+      "default": 40,
+      "min": 15,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "name": "playerHealth",
+      "type": "number",
+      "label": "Player Max Health",
+      "default": 100,
+      "min": 60,
+      "max": 150,
+      "step": 10
+    },
+    {
+      "name": "spawnProtectSec",
+      "type": "number",
+      "label": "Spawn Shield (s)",
+      "default": 3.0,
+      "min": 1.0,
+      "max": 5.0,
+      "step": 0.5
+    },
+    {
+      "name": "playerSpeed",
+      "type": "number",
+      "label": "Move Speed",
+      "default": 8.5,
+      "min": 5.5,
+      "max": 12.0,
+      "step": 0.5
+    },
+    {
+      "name": "jumpVelocity",
+      "type": "number",
+      "label": "Jump Force",
+      "default": 8.2,
+      "min": 5.5,
+      "max": 11.0,
+      "step": 0.5
+    },
+    {
+      "name": "fov",
+      "type": "number",
+      "label": "Field of View",
+      "default": 72,
+      "min": 55,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Music Volume",
+      "default": 0.14,
+      "min": 0,
+      "max": 0.5,
+      "step": 0.02
+    },
+    {
+      "name": "defaultSfxVolume",
+      "type": "number",
+      "label": "SFX Volume",
+      "default": 0.55,
+      "min": 0,
+      "max": 1.0,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "targetKills": 40,
+    "playerHealth": 100,
+    "spawnProtectSec": 3.0,
+    "playerSpeed": 8.5,
+    "jumpVelocity": 8.2,
+    "fov": 72,
+    "defaultMusicVolume": 0.14,
+    "defaultSfxVolume": 0.55
+  }
+}

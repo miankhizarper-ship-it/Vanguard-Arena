@@ -1,0 +1,119 @@
+{
+  "title": "Vanguard Arena",
+  "language": [
+    "en"
+  ],
+  "hook": "Tactical squad combat warehouse arena",
+  "game_overview": "Lead a 4v4 tactical squad across two 3D arenas with customizable gear, throwables, killstreaks, realistic ballistics, dual-mode scoping, and level-scaled AI.",
+  "artstyle": "cinematic",
+  "genre": "shooting",
+  "winning_condition": "Be the first squad (Blue Team: Player plus 3 AI allies) to reach 40 eliminations before the Red AI squad.",
+  "losing_condition": "The Red AI squad reaches 40 eliminations before the Blue squad.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "input_methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": false,
+  "mobile_playable": true,
+  "content_descriptors": [
+    "violence"
+  ],
+  "controls": [
+    {
+      "input": "W / A / S / D or Arrow Keys / Touch: Left-thumb floating stick (analog)",
+      "action": "Move and strafe across both 3D TDM arenas, remaining 100% active while scoped."
+    },
+    {
+      "input": "Mouse Move / Touch: Right-half screen drag",
+      "action": "Aim camera yaw and pitch smoothly with separate general, scope, and touch sensitivity."
+    },
+    {
+      "input": "Left Click / Touch: Right-thumb Fire (hold)",
+      "action": "Fire M4-Vanguard, Vector-X9, or AWM-Apex with recoil, tracers, and long-range ballistics."
+    },
+    {
+      "input": "Right Click / Touch: Right-thumb Scope (tap or hold)",
+      "action": "Enter or exit weapon ADS scope (including 6x Rangefinder) using Hold-to-Scope ON or Toggle OFF."
+    },
+    {
+      "input": "Spacebar / Touch: Right-thumb Jump (tap)",
+      "action": "Jump onto crates, catwalks, bridge cover, or low obstacles."
+    },
+    {
+      "input": "G (Frag) / Q (Smoke) / C (Crouch) / R (Reload) / 1-3 Keys / Compact HUD taps",
+      "action": "Throw Frag or Flash/Smoke grenades, crouch for tighter spread, reload, or switch primary weapons."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "Left thumb uses a floating analog stick (rendered as an HTML DOM sibling overlay outside Canvas) that stays 100% responsive while scoped; right-side touch drags rotate aim with touch-action none and overscroll-behavior none to prevent browser gestures. Right thumb has one held Fire button plus compact Scope and Jump taps (with weapon switch, crouch, and reload tucked into the non-overlapping HUD), while keyboard and mouse remain active on every device.",
+      "summary": "Two-thumb floating movement stick, right-side drag aim, and compact action buttons."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Crisp Tactical Ballistics: Responsive weapon handling with recoil kickback, bullet drop, long-range headshot and body hitboxes, and uninterrupted movement while scoped. 2. Interactive 3D Hangar Lobby: Full 360-degree rotatable operative showcase connected to dedicated Profile, Store, Events, Inventory, and Settings pages. 3. Fair Level-Scaled Competition: 4v4 AI bots scale reaction speed, aim accuracy, strafing, and cover usage directly with the player's Level.",
+      "summary": "Tactical gunplay, deep 3D customization, and dynamic AI escalation."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Players customize their operative bundle, weapon skin, and sensitivity settings in the 3D Tactical Hangar Lobby, then launch a 4v4 Warehouse TDM match. During combat, the player and 3 Blue AI allies battle 4 Red AI opponents until one team reaches 40 eliminations. Post-match rewards grant XP (Level = floor(sqrt(xp / 50)) + 1) and Coins, log full stats to Match History, advance Event missions, and fund new bundles and gun skins in the Store.",
+      "summary": "Customize in the 3D lobby, battle to 40 eliminations, earn XP and Coins, and unlock gear."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "Dedicated Pages: 3D Lobby with breathing/weapon-inspect animation and 360-degree drag rotation, Map Selector (Tactical Warehouse & Neon Industrial Yard), Profile (career stats, difficulty badge, Match History with map & accuracy), Store (Bundles, Gun Skins, 3D Preview, and Tactical Supply Crate), Events (claimable TDM missions), Inventory (live equip), and Settings (General/Scope/Touch sensitivity, SFX volume/mute, Hold-to-Scope toggle, Reset Defaults, Mobile layout/scale presets). Arsenal: M4-Vanguard (28/52 dmg, 2.5x), Vector-X9 (21/38 dmg, 1.5x), AWM-Apex (95/160 dmg, 6x Rangefinder), plus Frag and Flash/Smoke throwables. Killstreaks: 3-Kill Radar Outline Pulse, 5-Kill +50 Armor Boost, 7-Kill Rapid Reload & Speed Surge. Post-match MVP screen tracks Accuracy % and MVP highlights.",
+      "summary": "Dedicated pages, 2 maps, 6 bundles, 3 weapons + throwables, 6 skins, killstreaks & persistent saves."
+    },
+    {
+      "title": "3D Camera & Movement Alignment",
+      "content": "3D Coordinate System: Three.js right-handed space (+Y Up, +X Right, -Z Forward). Lobby Perspective: Orbitable showcase camera focused on the operative turntable with horizontal drag/touch 360-degree rotation. Combat Perspective: First-person tactical camera with smooth ADS FOV zoom (2.5x/1.5x/6x), sprint/walk bob, crouch eye-height lowering, landing camera dip, and recoil pitch/yaw kick. Movement Physics: Momentum-based ground acceleration, air control, friction, gravity, jump arc, crouch stance, and solid wall-sliding AABB/Rapier collisions. Asset Orientation: All operatives and weapon viewmodels are authored facing -Z.",
+      "summary": "First-person combat camera and 360-degree orbiting lobby showcase aligned to Three.js axes."
+    },
+    {
+      "title": "3D Scene & Environment Structure",
+      "content": "Tactical Warehouse: Symmetric Blue vs. Red industrial freight depot with ribbed containers, wooden crates, dual elevated side catwalks with ramps, skylights, spawn shields, and physics-reactive barrels/crates. Neon Industrial Yard: Open-air twilight container and crane depot with a central elevated steel bridge, side flank tunnels, neon gantry crane lighting, and long sniper sightlines.",
+      "summary": "Two selectable symmetric 3D TDM arenas: Tactical Warehouse and Neon Industrial Yard."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Modular 3D Bundles (helmet/visor, torso armor, pants/boots, back gear): Recruit Slate (Default), Crimson Shadow Bundle (600 Coins), Cyber Neon Operative (900 Coins), Desert Gold Striker (1200 Coins), Arctic Frost Recon (1500 Coins), and Phantom Sovereign (2200 Coins). Bots: 3 Blue allies and 4 Red opponents with distinct tactical silhouettes, head/body hitboxes, elimination knockback/fall animations, and level-scaled AI behavior covering reaction delay, long-range accuracy, lateral strafing, and cover peeking.",
+      "summary": "Six modular 3D operative bundles and level-scaled AI squad bots."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "Spawn Protection: Newly spawned operatives receive brief spawn-shield protection inside base zones to prevent spawn trapping. Combat Readability: Crisp white body hit-markers, golden headshot hit-markers with bonus damage feedback, directional damage arcs, mini-killfeed, live 40-kill scoreboard, and clear AI Difficulty Tier display on the lobby PLAY button.",
+      "summary": "Spawn protection shields, directional damage indicators, hit markers, and clear difficulty badges."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation/Input Juice: Snappy ADS FOV zoom transitions, weapon viewmodel sway, crouch height dip, and responsive lobby turntable inertia. State Change Juice: Dynamic crosshair bloom tied to movement/recoil, low-health vignette pulse, and spawn shield shimmer. Impact/Resolution Juice: Muzzle flash light bursts, bright high-velocity bullet tracers, metallic surface impact sparks, physics-reactive barrel knockback, gold headshot hit-markers, elimination ragdoll-style fall/knockback, and layered gunshot/impact/headshot audio.",
+      "summary": "Weapon recoil, tracers, sparks, headshot chimes, and elimination knockback."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for single-player PC and mobile tactical shooter fans seeking quick 4v4 TDM matches, rich cosmetic collection, career K/D tracking, and escalating AI mastery tiers.",
+      "summary": "Single-player tactical arena experience with career history and progression milestones."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Includes separate General, Scope/ADS, and Touch sensitivity sliders, a Hold-to-Scope ON/OFF toggle for comfortable aiming on both mouse and touch, viewable control mappings, and high-contrast slate/cyan/amber UI panels.",
+      "summary": "Flexible scope behavior, granular sensitivity sliders, and high-contrast tactical HUD."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Flow: 3D Tactical Lobby <-> Profile / Store / Events / Inventory / Settings -> 4v4 TDM Match -> Post-Match Summary & Rewards -> Lobby. Persists Player Name, Coins, XP, Level, Match History, Owned/Equipped Bundles & Gun Skins, Mission Claims, and Settings in localStorage alongside Playground SDK score and lifecycle integration.",
+      "summary": "Seamless navigation across 3D Lobby, dedicated pages, live 4v4 TDM match, and persistent storage."
+    }
+  ]
+}
